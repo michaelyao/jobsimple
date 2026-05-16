@@ -47,6 +47,10 @@ export class BrowserSession {
   planApproved = false;
   planRejected = false;
   proposedPlan: FillPlanEntry[] | null = null;
+  // Job metadata captured from archive_page calls. Used by the end-of-run
+  // application-summary writer to name the output file (company + title +
+  // location). Falls back to URL host if not set.
+  jobMetadata: { company?: string; jobTitle?: string; jobLocation?: string } = {};
   private _submitted: SubmittedPayload | null = null;
   private _onSubmit?: (p: SubmittedPayload) => void;
   private _askPrompt?: AskHumanPrompt;

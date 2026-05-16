@@ -30,11 +30,13 @@ clearly supports. End by capturing the filled state and calling
    - Click the `Overview` tab (its ref in `grouped.tabs`).
    - Re-snapshot.
    - Read the **company name** (Ashby URL path segment, also visible
-     in the page title and header) and the **job title** (the H1 /
-     page title text).
+     in the page title and header), the **job title** (the H1 /
+     page title text), and the **job location** (the "Location"
+     row in the page header, e.g. "San Francisco, CA" or "Remote").
    - Call `archive_page({notebook: "jobdescription", company: "<co>",
-     jobTitle: "<title>"})` — sends the description to x8note with a
-     prominent header showing source URL, company, and title.
+     jobTitle: "<title>", jobLocation: "<loc>"})` — sends the
+     description to x8note AND captures metadata for the end-of-run
+     application summary file name.
    - Click the `Application` tab to return to the form.
    - Re-snapshot.
 

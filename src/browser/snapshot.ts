@@ -231,7 +231,11 @@ export function formatSnapshotForModel(s: PageSnapshot): string {
     const name = e.name ? ` "${e.name.replace(/"/g, "'")}"` : '';
     const inputType = e.inputType ? ` [input-type=${e.inputType}]` : '';
     const required = e.required ? ' *required' : '';
-    lines.push(`[${e.ref}] ${e.role}${inputType}${name}${value}${required}`);
+    // Annotate native <select> elements explicitly so the agent knows to
+    // use `select_option`, not `click_text`. Custom dropdown widgets (div
+    // role=combobox) still show as just role=combobox without the <select> tag.
+    const tagHint = e.tag === 'select' ? ' <native-select>' : '';
+    lines.push(`[${e.ref}] ${e.role}${inputType}${tagHint}${name}${value}${required}`);
   }
   lines.push(``);
   lines.push(`## Visible text (truncated to 8000 chars)`);

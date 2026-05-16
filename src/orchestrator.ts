@@ -4,6 +4,7 @@ import { stderr, stdin, stdout } from 'node:process';
 import * as readline from 'node:readline/promises';
 import { type AskHumanRequest, BrowserSession, type FillPlanEntry } from './mcp/session.ts';
 import { runEndOfRunSynth } from './synth/end-of-run.ts';
+import { writeApplicationSummary } from './output/application-summary.ts';
 import { launchBrowser, type BrowserHandle } from './browser/launch.ts';
 import { takeSnapshot } from './browser/snapshot.ts';
 import { startMcpEndpoint } from './mcp/server.ts';
@@ -315,6 +316,25 @@ export async function orchestrate(opts: OrchestratorOptions): Promise<void> {
           }
         } catch (e) {
           stderr.write(`  synth crashed (run is otherwise complete): ${(e as Error).message}\n`);
+        }
+
+        // Application summary: render the agent's fill plan + asked Q+As to
+        // the terminal AND save as a markdown file named by job metadata.
+        // Always runs, even on budget_exceeded / timeout — the partial summary
+        // is useful for the human to manually finish the form.
+        try {
+          await writeApplicationSummary({
+            url,
+            pageTypeName: pageType.name,
+            runStatus: record.status,
+            runDir,
+            jobMetadata: session.jobMetadata,
+            askedLog: session.askedLog,
+            proposedPlan: session.proposedPlan,
+            projectRoot: process.cwd(),
+          });
+        } catch (e) {
+          stderr.write(`  application summary failed (run is otherwise complete): ${(e as Error).message}\n`);
         }
       } catch (e) {
         record.status = 'crashed';

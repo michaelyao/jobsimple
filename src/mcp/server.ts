@@ -358,6 +358,62 @@ Whatever you do next, do NOT \`type\` the same value into the same ref again —
   );
 
   s.registerTool(
+    'select_option',
+    {
+      description:
+        'Select an option from a NATIVE HTML <select> element by visible label (or value attribute). Snapshot annotates these as `<native-select>` next to the role=combobox. For native <select> use this tool — `click_text` does NOT work because <option> elements aren\'t in the DOM when the select is closed. For CUSTOM dropdown widgets (combobox without the <native-select> tag — Workable autocompletes, Workday picklists, etc.), use `click` + `click_text` instead. The tool reads back the selected option to verify.',
+      inputSchema: {
+        ref: z.string().describe('ref of the <select> element from the snapshot'),
+        label: z
+          .string()
+          .optional()
+          .describe('Visible text of the option to pick (preferred — most readable).'),
+        value: z
+          .string()
+          .optional()
+          .describe('The option\'s value attribute (use when the visible label is generic, e.g. label="Male" but value="M").'),
+      },
+    },
+    async ({ ref, label, value }) => {
+      session.bumpToolCall();
+      const gated = planGate(session);
+      if (gated) return gated;
+      if (!label && !value) return err('select_option requires either `label` or `value`.');
+      try {
+        const loc = session.locator(ref);
+        // Patchright's selectOption matches by label, value, or index. Prefer
+        // label (what the agent sees). Fall back to value if label fails.
+        try {
+          if (label) await loc.selectOption({ label });
+          else await loc.selectOption({ value: value! });
+        } catch (firstErr) {
+          if (label && value) {
+            try {
+              await loc.selectOption({ value });
+            } catch {
+              throw firstErr;
+            }
+          } else {
+            throw firstErr;
+          }
+        }
+        // Verify what's selected by reading the chosen option back.
+        const landed = await loc.evaluate((el) => {
+          const sel = el as HTMLSelectElement;
+          const opt = sel.options[sel.selectedIndex];
+          return opt ? { text: opt.text, value: opt.value } : null;
+        });
+        if (!landed) return err(`select_option on ${ref} succeeded but no option appears selected. The element may not be a native <select>.`);
+        return ok(`selected "${landed.text}" (value="${landed.value}") in ${ref}`);
+      } catch (e) {
+        return err(
+          `select_option failed for ${ref}: ${(e as Error).message}. Confirm the ref is a <native-select> in the snapshot, and that "${label ?? value}" exactly matches one of its options. For non-native dropdowns, use click + click_text instead.`,
+        );
+      }
+    },
+  );
+
+  s.registerTool(
     'press_key',
     {
       description:
@@ -462,14 +518,24 @@ Whatever you do next, do NOT \`type\` the same value into the same ref again —
           .string()
           .optional()
           .describe('Job title as shown on the job page (e.g. "AI Engineering Intern").'),
+        jobLocation: z
+          .string()
+          .optional()
+          .describe('Job location as shown on the job page (e.g. "San Francisco, CA", "Remote", "Los Angeles, CA"). Used to name the end-of-run application summary file.'),
         contentType: z
           .enum(['article', 'document', 'research', 'general', 'transcript'])
           .optional(),
         keywords: z.array(z.string()).optional(),
       },
     },
-    async ({ notebook, company, jobTitle, contentType, keywords }) => {
+    async ({ notebook, company, jobTitle, jobLocation, contentType, keywords }) => {
       session.bumpToolCall();
+      // Stash whatever the agent provided onto the session so the end-of-run
+      // summary writer can name the file <company>+<title>+<location>.md.
+      // Don't overwrite existing values with undefined.
+      if (company) session.jobMetadata.company = company;
+      if (jobTitle) session.jobMetadata.jobTitle = jobTitle;
+      if (jobLocation) session.jobMetadata.jobLocation = jobLocation;
       try {
         const result = await archiveCurrent({
           page: session.page,

@@ -19,3 +19,8 @@ person-data/
 # for `git checkout`-style recovery from a bad synth, but should not be in
 # git history — they'd clutter every page-type's diff.
 page-types/**/.instruction.md.bak-*
+
+# Per-application summary markdown files (one per filled form). Contain
+# personal Q&A, names, addresses — same sensitivity class as person-data/.
+# Override directory location via JOBSIMPLE_APPLICATIONS_DIR for Docker mounts.
+applications/

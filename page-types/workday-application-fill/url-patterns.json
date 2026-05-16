@@ -1,0 +1,4 @@
+[
+  "^https?://[^/]+\\.myworkdayjobs\\.com/.+/job/.+",
+  "^https?://[^/]+\\.wd\\d+\\.myworkdayjobs\\.com/.+"
+]
