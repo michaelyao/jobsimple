@@ -1,0 +1,19 @@
+services:
+  admin:
+    build: ./admin
+    container_name: jobsimple-admin
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7777:7777"
+    volumes:
+      - ./page-types:/app/page-types
+      - ./runs:/app/runs:ro
+    environment:
+      PORT: 7777
+      HOST: 0.0.0.0
+      JOBSIMPLE_PAGE_TYPES_DIR: /app/page-types
+      CLAUDE_PROXY_URL: http://host.docker.internal:8801
+      CLAUDE_PROXY_TOKEN: ${JOBSIMPLE_PROXY_TOKEN:-}
+    extra_hosts:
+      # required on Linux; harmless on macOS/Windows where host.docker.internal exists natively
+      - "host.docker.internal:host-gateway"

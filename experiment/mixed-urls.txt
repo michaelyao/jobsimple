@@ -1,0 +1,10 @@
+# Phase 0 acceptance: 5 Zillow URLs
+https://www.zillow.com/b/the-eliot-on-ocean-revere-ma-64YFgL/
+https://www.zillow.com/apartments/lynn-ma/mosaic/CkBhyG/
+https://www.zillow.com/b/the-harlo-boston-ma-5fNMSs/
+https://www.zillow.com/b/the-viridian-boston-ma-5Yy6Gh/
+https://www.zillow.com/b/65-east-scott-chicago-il-5XdkJD/
+
+# Flexibility demo: job-listing across hosts (one page-type, multiple sites)
+https://jobs.ashbyhq.com/homebase/b61bc585-57bf-4918-8154-b8be27ff5a5e/application?utm_source=Simplify&ref=Simplify
+https://transperfect.wd5.myworkdayjobs.com/transperfect/job/US-New-York-NY-1250-Broadway/Software-Engineer-Intern_R2025-243900?utm_source=Simplify&ref=Simplify

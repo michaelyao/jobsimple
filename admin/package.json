@@ -1,0 +1,19 @@
+{
+  "name": "jobsimple-admin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.tsx",
+    "start": "tsx src/server.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.2",
+    "@types/node": "^25.8.0",
+    "gray-matter": "^4.0.3",
+    "hono": "^4.12.18",
+    "tsx": "^4.22.0",
+    "typescript": "^6.0.3"
+  }
+}

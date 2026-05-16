@@ -1,0 +1,21 @@
+node_modules/
+experiment/profile/
+experiment/runs/
+profiles/
+runs/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Personal data — never push: resume PDF, addresses, phone, GPA, etc.
+person-data/
+
+# Learn-shell daemon's tracker file (legacy; learn-shell is deleted, but the
+# file can still appear if someone resurrects it).
+.learn-shell.json
+
+# Synth's local rollback backups (per-update copies of instruction.md). Useful
+# for `git checkout`-style recovery from a bad synth, but should not be in
+# git history — they'd clutter every page-type's diff.
+page-types/**/.instruction.md.bak-*

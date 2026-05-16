@@ -1,0 +1,33 @@
+{
+  "name": "jobsimple",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probe1": "tsx experiment/probe1-baseline.ts",
+    "start": "tsx src/cli.ts",
+    "auto": "tsx src/cli.ts",
+    "proxy": "tsx src/proxy/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.2",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@mozilla/readability": "^0.6.0",
+    "@types/node": "^25.8.0",
+    "commander": "^14.0.3",
+    "dotenv": "^17.4.2",
+    "gray-matter": "^4.0.3",
+    "hono": "^4.12.18",
+    "jsdom": "^29.1.1",
+    "patchright": "^1.59.4",
+    "tsx": "^4.22.0",
+    "turndown": "^7.2.4",
+    "typescript": "^6.0.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.3",
+    "@types/turndown": "^5.0.6"
+  }
+}

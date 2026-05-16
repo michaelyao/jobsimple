@@ -1,0 +1,3 @@
+[
+  "^https?://jobs\\.ashbyhq\\.com/[^/]+/[^/]+/application(/|\\?|$)"
+]
